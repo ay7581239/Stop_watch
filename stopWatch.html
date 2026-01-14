@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stop watch</title>
+    <style>
+        body{
+            text-align: center;
+            margin-left: 40%;
+            margin-top: 40px;
+        }
+        div{
+            top:20%;
+          left:20%;
+          border-radius: 10px;
+          max-width: 150px;
+            background-color: rgb(168, 212, 107);
+        }
+        #timer{
+            background-image: radial-gradient(circle,rgb(87, 138, 87),rgb(94, 94, 160),rgb(211, 111, 111));
+            border-radius: 100%;
+            border:blue 1px solid;
+            padding: 32%;
+        }
+        button{
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h1>Stop Watch</h1>
+    <h1 id="timer">0:0:0</h1>
+    <div id="btn"></div>
+     </div>
+    <script>
+        var s=0;
+        var h=0;
+        var m=0;
+        var timeinterval;
+        startbtn();
+    function startbtn(){
+        let element=document.createElement("button");
+        element.onclick=startfun;
+        element.textContent="Start";
+        let parent=document.getElementById("btn");
+        parent.replaceChildren();
+       parent.appendChild(element);
+    }
+    function startfun(){
+        timeinterval=setInterval(setvalue,1000);
+        function setvalue(){
+            s++;
+            if(s===60)
+                {
+                    s=0;
+                    m+=1;
+                }
+            if(m===60)
+            {
+                m=0;
+                h+=1;
+            }
+            
+            document.getElementById("timer").innerHTML=`${h}:${m}:${s}`;
+        }
+        const parent=document.getElementById("btn");
+            parent.replaceChildren();
+            let stop=document.createElement("button");
+        stop.onclick=stopfun;
+        stop.textContent="Stop";
+        let resetbtn=document.createElement("button");
+        resetbtn.onclick=reset;
+        resetbtn.textContent="Reset";
+       parent.appendChild(stop);
+       parent.appendChild(resetbtn);
+        }
+    function reset()
+        {
+            clearInterval(timeinterval);
+            s=0;m=0;h=0;
+            document.getElementById("timer").innerHTML=`${h}:${m}:${s}`;
+        startbtn();
+        }
+        function stopfun(){
+            clearInterval(timeinterval);
+        startbtn();
+        }
+    </script>
+</body>
+</html>
